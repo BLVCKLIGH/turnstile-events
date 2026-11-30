@@ -25,7 +25,7 @@ function eTicket(b, e) {
   const methods = { card: `Card ending ${b.card}`, eft: "Instant EFT", snapscan: "SnapScan", free: "Free registration" };
   return `<article class="ticket e-ticket" aria-label="Ticket for ${esc(e.name)}">
     <div class="main">
-      <img src="${e.poster}" alt="">
+      <img src="${e.poster}" alt="${esc(e.name)}" referrerpolicy="no-referrer" data-fallback="${e.fallback || ''}">
       <div class="info">
         <div class="ev"><div class="kind">${catName(e.cat)}</div></div>
         <h2>${esc(e.name)}</h2>
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const withEv = list.map(b => ({ b, e: EVENTS.find(x => x.id === b.eventId) })).filter(x => x.e);
     const up = withEv.filter(x => eventStart(x.e) > Date.now()), past = withEv.filter(x => eventStart(x.e) <= Date.now());
     const card = ({ b, e }) => `<article class="ticket ev">
-        <div class="main"><img src="${e.poster}" alt="">
+        <div class="main"><img src="${e.poster}" alt="${esc(e.name)}" referrerpolicy="no-referrer" data-fallback="${e.fallback || ''}">
           <div class="info"><div class="kind">${esc(b.ref)}</div><h3><a href="confirmation.html?ref=${encodeURIComponent(b.ref)}">${esc(e.name)}</a></h3>
             <p class="where">${esc(e.venue)}, ${esc(e.city)}<br>${fmtShort(e.date)} at ${e.start}</p>
             <div class="foot"><span class="price">${b.qty} ${b.qty === 1 ? "ticket" : "tickets"}</span><span class="muted">${b.total === 0 ? "Free" : R(b.total)}</span></div></div></div>

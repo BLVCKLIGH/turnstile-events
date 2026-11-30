@@ -35,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#pay-set").hidden = !!o && o.qty > 0 && o.total === 0;
     $("#submit").textContent = o && o.total > 0 ? `Pay ${R(o.total)} and book` : "Confirm booking";
     if (!o) { $("#order").innerHTML = `<div class="body"><h2 style="font-size:1.4rem">Your order</h2><p class="muted">Choose an event to start.</p></div>`; return; }
-    $("#order").innerHTML = `<img src="${o.e.poster}" alt="">
+    $("#order").innerHTML = `<img src="${o.e.poster}" alt="${esc(o.e.name)}" referrerpolicy="no-referrer" data-fallback="${o.e.fallback || ''}">
       <div class="body">
         <h2 style="font-size:1.4rem;margin-bottom:.3rem">${esc(o.e.name)}</h2>
         <p class="muted" style="margin:0">${fmtLong(o.e.date)}, ${o.e.start}<br>${esc(o.e.venue)}, ${esc(o.e.city)}</p>

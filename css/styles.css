@@ -188,7 +188,7 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 /* Event details */
 .detail-hero { background: var(--ink); color: #fff; padding: 2.5rem 0 3rem; }
 .detail-hero .wrap { display: grid; grid-template-columns: 300px 1fr; gap: 2.5rem; align-items: center; }
-.detail-hero img { border-radius: 12px; box-shadow: 0 20px 40px -15px rgba(0,0,0,.6); }
+.detail-hero img { aspect-ratio: 4 / 5; object-fit: cover; width: 100%; border-radius: 12px; box-shadow: 0 20px 40px -15px rgba(0,0,0,.6); }
 .detail-hero .kind { color: var(--sun); font-weight: 700; margin-bottom: .5rem; }
 .detail-hero h1 { font-size: clamp(2.2rem, 5vw, 4rem); }
 .facts { display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem; margin: 1.25rem 0 1.5rem; padding: 0; list-style: none; }

@@ -83,7 +83,7 @@ function eventTicket(e) {
   const pill = left === 0 ? `<span class="pill out">Sold out</span>` : left <= Math.max(10, e.capacity * 0.1) ? `<span class="pill">${left} left</span>` : e.from === 0 ? `<span class="pill free">Free</span>` : "";
   return `<article class="ticket ev">
     <div class="main">
-      <img src="${e.poster}" alt="" loading="lazy" width="400" height="500">
+      <img src="${e.poster}" alt="${esc(e.name)}" loading="lazy" width="400" height="500" referrerpolicy="no-referrer" data-fallback="${e.fallback || ''}">
       <div class="info">
         <div class="kind">${catName(e.cat)}</div>
         <h3><a href="event.html?id=${e.id}">${esc(e.name)}</a></h3>
@@ -101,5 +101,14 @@ function toast(msg) {
   if (!t) { t = document.createElement("div"); t.className = "toast"; t.setAttribute("role", "status"); document.body.appendChild(t); }
   t.textContent = msg; t.classList.add("show"); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove("show"), 3000);
 }
+
+/* If a photo fails to load (bad link, offline, blocked), fall back to the drawn poster. */
+document.addEventListener("error", e => {
+  const img = e.target;
+  if (img.tagName !== "IMG" || !img.dataset.fallback) return;
+  const fb = img.dataset.fallback;
+  delete img.dataset.fallback;
+  img.src = fb;
+}, true);
 
 document.addEventListener("DOMContentLoaded", renderChrome);

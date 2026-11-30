@@ -15,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   root.innerHTML = `
   <div class="detail-hero">
     <div class="wrap">
-      <img src="${e.poster}" alt="Poster for ${esc(e.name)}" width="400" height="500">
+      <img src="${e.poster}" alt="Poster for ${esc(e.name)}" width="400" height="500" referrerpolicy="no-referrer" data-fallback="${e.fallback || ''}">
       <div>
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="events.html">All events</a> / <a href="events.html?cat=${e.cat}">${catName(e.cat)}</a></nav>
         <div class="kind">${catName(e.cat)}</div>

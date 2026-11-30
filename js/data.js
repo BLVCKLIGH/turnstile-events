@@ -1,3 +1,22 @@
+/* PHOTOS: paste a real photo address for each event (see the README, "Using real photos").
+   Leave a value as "" and that event keeps its drawn poster, so nothing ever shows broken. */
+const PHOTOS = {
+  "joburg-jazz-nights": "",
+  "summer-sounds": "",
+  "devconf-jhb": "",
+  "laugh-out-loud": "",
+  "table-mountain-sunrise": "",
+  "street-food-market": "",
+  "township-art-walk": "",
+  "pottery-weekend": "",
+  "startup-pitch-night": "",
+  "amapiano-in-the-park": "",
+  "durban-beach-run": "",
+  "wine-and-words": "",
+  "photography-masterclass": "",
+  "braai-festival": "",
+};
+
 /* Event data. `inDays` is counted from today so the demo always has upcoming events.
    For real events, replace `inDays` with a fixed `date: "2027-02-14"`. */
 const CATEGORIES = [
@@ -120,7 +139,8 @@ function isoInDays(n) {
 const EVENTS = RAW_EVENTS.map(e => ({
   ...e,
   date: e.date || isoInDays(e.inDays),
-  poster: `assets/posters/${e.slug}.svg`,
+  poster: PHOTOS[e.slug] || `assets/posters/${e.slug}.svg`,
+  fallback: `assets/posters/${e.slug}.svg`,
   from: Math.min(...e.tiers.map(t => t.price)),
 })).sort((a, b) => (a.date + a.start).localeCompare(b.date + b.start));
 

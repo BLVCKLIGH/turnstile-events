@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
     $("#hero-ticket").innerHTML = `
       <article class="ticket hero-ticket" aria-label="Featured event">
         <div class="main">
-          <img src="${feature.poster}" alt="" width="400" height="500">
+          <img src="${feature.poster}" alt="${esc(feature.name)}" width="400" height="500" referrerpolicy="no-referrer" data-fallback="${feature.fallback || ''}">
           <div class="info">
             <div class="ev"><div class="kind">${catName(feature.cat)}</div></div>
             <h2>${esc(feature.name)}</h2>

@@ -104,5 +104,5 @@ To update the site later, zip the files again and drag the zip onto the app's de
 ## Notes
 
 - **No backend:** bookings, orders and results are saved in the visitor's browser with `localStorage`, so they stay on that device only. Sign-in and payment screens are UI only, with no real passwords stored and no payment taken.
-- **Images** are original SVG illustrations made for this project. To use real photos, replace the files in `assets/` or change the image paths in `js/data.js`.
+- **Images:** event posters are set in the `PHOTOS` list in `js/data.js`. Paste a real photo address (or a local path) for an event and it is used everywhere. Any event left as `""` shows its original SVG poster, and a photo that fails to load falls back to the poster too. Photos come from free-licence sites such as Unsplash, Pexels and Wikimedia Commons.
 - **Screenshots** in `screenshots/` were taken without the Google Fonts loaded, so the lettering on the live site looks a little different.
