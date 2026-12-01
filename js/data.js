@@ -1,20 +1,21 @@
-/* PHOTOS: paste a real photo address for each event (see the README, "Using real photos").
-   Leave a value as "" and that event keeps its drawn poster, so nothing ever shows broken. */
+/* PHOTOS: a photo address for each event. These are keyword-matched Flickr photos (loremflickr.com), a quick
+   placeholder: replace any line with a link to your own chosen photo. Set a value to "" to use the drawn poster.
+   If a photo fails to load, the site falls back to the drawn poster automatically. */
 const PHOTOS = {
-  "joburg-jazz-nights": "",
-  "summer-sounds": "",
-  "devconf-jhb": "",
-  "laugh-out-loud": "",
-  "table-mountain-sunrise": "",
-  "street-food-market": "",
-  "township-art-walk": "",
-  "pottery-weekend": "",
-  "startup-pitch-night": "",
-  "amapiano-in-the-park": "",
-  "durban-beach-run": "",
-  "wine-and-words": "",
-  "photography-masterclass": "",
-  "braai-festival": "",
+  "joburg-jazz-nights": "https://loremflickr.com/800/1000/jazz,concert?lock=1",
+  "summer-sounds": "https://loremflickr.com/800/1000/music,festival?lock=2",
+  "devconf-jhb": "https://loremflickr.com/800/1000/conference,technology?lock=3",
+  "laugh-out-loud": "https://loremflickr.com/800/1000/comedy,microphone?lock=4",
+  "table-mountain-sunrise": "https://loremflickr.com/800/1000/hiking,sunrise,mountain?lock=5",
+  "street-food-market": "https://loremflickr.com/800/1000/street,food,market?lock=6",
+  "township-art-walk": "https://loremflickr.com/800/1000/mural,street,art?lock=7",
+  "pottery-weekend": "https://loremflickr.com/800/1000/pottery,ceramics?lock=8",
+  "startup-pitch-night": "https://loremflickr.com/800/1000/startup,presentation?lock=9",
+  "amapiano-in-the-park": "https://loremflickr.com/800/1000/dj,party?lock=10",
+  "durban-beach-run": "https://loremflickr.com/800/1000/running,beach?lock=11",
+  "wine-and-words": "https://loremflickr.com/800/1000/wine,glass?lock=12",
+  "photography-masterclass": "https://loremflickr.com/800/1000/photography,camera?lock=13",
+  "braai-festival": "https://loremflickr.com/800/1000/barbecue,grill?lock=14",
 };
 
 /* Event data. `inDays` is counted from today so the demo always has upcoming events.
